@@ -1,0 +1,143 @@
+.MainHome {
+  position: absolute;
+  top: 73px;
+  left: 54%;
+  transform: translate(-50%);
+
+  width: 109.5rem;
+  height: 55rem;
+  background-color: #f5f5f5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 3rem;
+  box-sizing: border-box;
+}
+
+.Valueofinventory {
+  width: 100%;              /* เต็มความกว้างของ MainHome เสมอ */
+  height: 8rem;
+
+  border-radius: 20px;
+  border: 2px solid rgb(240, 240, 240);
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+/*Threeinventory*/
+.Threeinventory {
+  display: flex;
+  gap: 1.5%;                 /* ระยะห่างระหว่าง 3 กล่อง เป็น % จะได้ scale ตามด้วย */
+  width: 100%;               /* เต็มความกว้างของ MainHome เสมอ */
+  height: 9rem;
+}
+
+.TotalProducts,
+.InStock,
+.LowStock {
+  flex: 1;                   /* แบ่งพื้นที่เท่ากันอัตโนมัติ ไม่ต้องคำนวณ left เอง */
+  height: 80%;
+  border-radius: 20px;
+  border: 2px solid rgb(240, 240, 240);
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+/*Threeinventory*/
+
+
+/*Threeinventory*/
+.Twoinventory{
+  display: flex; 
+  margin-top: -20px;                
+  width: 100%;               
+  height: 68%;
+}
+    .StockMovements{
+        display: flex; 
+        width: 66%;               
+        height: 100%;
+        border-radius: 20px;
+        border: 2px solid rgb(240, 240, 240);
+        background-color: #ffffff;
+
+    }
+
+      .ProductCategories{
+        display: flex; 
+        width: 32.2%;
+        margin-left: 30px;               
+        height: 100%;
+        border-radius: 20px;
+        border: 2px solid rgb(240, 240, 240);
+        background-color: #ffffff;
+
+    }
+
+/*Threeinventory*/
+
+
+/*moblie*/
+@media (min-width: 480px ) {
+  .MainHome {
+    width: 94%;
+    height: 55.6rem;
+    margin-left: -14px;
+    margin-top: -10px;
+   
+  }
+}
+
+
+/* Tablet */
+@media (min-width: 768px) {
+  .MainHome {
+    width: 94%;
+    height: 55.6rem;
+    margin-left: -14px;
+    margin-top: -10px;
+  
+  }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  .MainHome {
+    width: 86%;
+    height: 55.6rem;
+    margin-left: 23px;
+    margin-top: -10px;   
+   
+  }
+}
+
+@media (min-width: 1270px) {
+  .MainHome {
+    width: 88%;
+    height: 55.6rem;
+    margin-left: 23px;
+    margin-top: -10px;
+  
+  }
+}
+
+/* Desktop */
+@media (min-width: 1300px) {
+  .MainHome {
+    width: 89%;
+    height: 55.6rem;
+    margin-left: 19px;
+    margin-top: -10px;
+   
+  }
+}
+
+@media (min-width: 1400px) {
+  .MainHome {
+    width: 92%;
+    height: 55.6rem;
+    margin-left: 0px;
+    margin-top: -10px;
+ 
+  }
+}

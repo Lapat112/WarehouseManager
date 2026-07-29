@@ -1,0 +1,26 @@
+.MainHomeProduct{
+  position: absolute;
+  top: 73px;
+  left: 54%;
+  transform: translate(-50%);
+
+  width: 109.5rem;
+  height: 55rem;
+  background-color: #f5f5f5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 3rem;
+  box-sizing: border-box;
+}
+
+.ProductAll{
+  width: 100%;              /* เต็มความกว้างของ MainHome เสมอ */
+  height:53rem;
+
+  border-radius: 20px;
+  border: 2px solid rgb(240, 240, 240);
+  background-color: #ffffff;
+  box-sizing: border-box;
+}

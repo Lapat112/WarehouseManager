@@ -1,0 +1,103 @@
+.MainNav {
+  display: flex;
+  align-items: center;         /* จัดกลางแนวตั้ง */
+  justify-content: space-between; /* logo ซ้าย, เมนู/ปุ่มขวา */
+  
+  position: sticky;            /* ติดขอบบนเวลา scroll ลงมา */
+  top: 0;
+  z-index: 1000;    /* ให้ลอยอยู่เหนือ content อื่น */
+
+  height: 58px;
+  width: 100%;
+  padding: 0 2rem;              /* ระยะห่างซ้ายขวา ไม่ให้ชิดขอบจอ */
+  box-sizing: border-box;       /* ป้องกัน padding ดันความกว้างเกิน 100% */
+
+  background-color: #ffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* เงาบางๆ แยก navbar จาก content */
+}
+
+.Setting{
+
+  position: fixed;
+  top:13px;
+  right: 10px;
+
+  width: 3rem;
+  height: 2rem;
+  border-radius: 8px;
+  border: 0px;
+  background-color: #ffff;
+
+
+
+
+
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  
+ 
+  padding-left: 6px;
+  padding-top: 4px;           /* ต้องเท่ากับ .Dashbord */
+ 
+
+}
+
+.Setting{
+   margin-left: -75px;
+}
+
+.Setting:hover {
+  background-color: #ebebeb;
+}
+
+.Setting:active {
+  transform: scale(0.98);
+}
+
+
+
+/***********************************/
+
+.Bell{
+
+  position: fixed;
+  top:13px;
+  right: 62px;
+
+  width: 3rem;
+  height: 2rem;
+  border-radius: 8px;
+  border: 0px;
+  background-color: #ffff;
+
+
+
+
+
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  
+ 
+  padding-left: 6px;
+  padding-top: 4px;           /* ต้องเท่ากับ .Dashbord */
+ 
+
+}
+
+.Bell{
+   margin-left: -75px;
+}
+
+.Bell:hover {
+  background-color: #ebebeb;
+}
+
+.Bell:active {
+  transform: scale(0.98);
+}
+
+
+
+
