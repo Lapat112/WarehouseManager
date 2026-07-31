@@ -1,12 +1,15 @@
+@import "tailwindcss";
+
 .MainHomeProduct{
   position: absolute;
-  top: 73px;
+  top: 69px;
   left: 54%;
   transform: translate(-50%);
 
-  width: 109.5rem;
+  width: 108rem;
   height: 55rem;
-  background-color: #f5f5f5;
+  border-radius: 20px;
+  background-color: #40ec15;
 
   display: flex;
   flex-direction: column;
@@ -16,12 +19,13 @@
 }
 
 .ProductAll{
+  position: absolute;
+  top: 80px;
+  left: 0px;
   width: 100%;              /* เต็มความกว้างของ MainHome เสมอ */
-  height:53rem;
+  height:46rem;
 
-  border-radius: 20px;
-  border: 2px solid rgb(240, 240, 240);
-  background-color: #ffffff;
+  background-color: #e73838;
   box-sizing: border-box;
 
   
