@@ -13,7 +13,7 @@ function App() {
     <>
       <Nav/>
       <Sidebar/>
-      <Product/>
+      <Dashbord/>
     </>
   )
 }

@@ -1,3 +1,4 @@
+
 .MainHome {
   position: absolute;
   top: 73px;
@@ -15,66 +16,17 @@
   box-sizing: border-box;
 }
 
-.Valueofinventory {
-  width: 100%;              /* เต็มความกว้างของ MainHome เสมอ */
-  height: 8rem;
+.Plassbutton{
+  position: absolute;
+  top: 55px;
+  left: 22rem;
 
-  border-radius: 20px;
-  border: 2px solid rgb(240, 240, 240);
-  background-color: #ffffff;
-  box-sizing: border-box;
+  
+  border-radius: 10rem;
+  width: 2rem;
+  height: 2rem;
+  background-color: aquamarine;
 }
-
-/*Threeinventory*/
-.Threeinventory {
-  display: flex;
-  gap: 1.5%;                 /* ระยะห่างระหว่าง 3 กล่อง เป็น % จะได้ scale ตามด้วย */
-  width: 100%;               /* เต็มความกว้างของ MainHome เสมอ */
-  height: 9rem;
-}
-
-.TotalProducts,
-.InStock,
-.LowStock {
-  flex: 1;                   /* แบ่งพื้นที่เท่ากันอัตโนมัติ ไม่ต้องคำนวณ left เอง */
-  height: 80%;
-  border-radius: 20px;
-  border: 2px solid rgb(240, 240, 240);
-  background-color: #ffffff;
-  box-sizing: border-box;
-}
-/*Threeinventory*/
-
-
-/*Threeinventory*/
-.Twoinventory{
-  display: flex; 
-  margin-top: -20px;                
-  width: 100%;               
-  height: 68%;
-}
-    .StockMovements{
-        display: flex; 
-        width: 66%;               
-        height: 100%;
-        border-radius: 20px;
-        border: 2px solid rgb(240, 240, 240);
-        background-color: #ffffff;
-
-    }
-
-      .ProductCategories{
-        display: flex; 
-        width: 32.2%;
-        margin-left: 30px;               
-        height: 100%;
-        border-radius: 20px;
-        border: 2px solid rgb(240, 240, 240);
-        background-color: #ffffff;
-
-    }
-
-/*Threeinventory*/
 
 
 /*moblie*/
