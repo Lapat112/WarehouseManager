@@ -1,4 +1,8 @@
 import { useState,useEffect } from "react";
+import { Link } from "react-router-dom";
+
+
+
 import "./DashbordCss.css";
 
 function Dashbord() {
@@ -6,6 +10,7 @@ function Dashbord() {
   const [showModal, setShowModal] = useState(false);
   const [projectName, setProjectName] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
+
 
   const [getdata,setGetdata] =useState([])
   // error เมื่อไม่ได้กรอกชื่อ
@@ -62,21 +67,20 @@ function Dashbord() {
   return (
     <main>
       <text className=" flex pl-40 "> Sales Department Project</text>
-      
-
-
-
-
-
-
-
+    
       <div className="datain flex flex-wrap gap-4 mt-10 ml-40">
         {getdata.map((item, index) => (
+
+
+            <Link to={"Insidedata"}>
+          <button className="Butlink">
           <div key={index} className="w-[300px] min-h-[150px] bg-white border rounded-xl shadow-md p-5" >
             <h3 className="text-xl font-bold mb-2"> {item.Name} </h3>
 
             <p className="text-gray-600"> {item.Details} </p>
           </div>
+          </button>
+          </Link>
         ))}
       </div>
 
@@ -85,11 +89,8 @@ function Dashbord() {
 
 
       {/* ปุ่ม + */}
-           <button className="Plassbutton"onClick={() => setShowModal(true)}
-      >
-        +
-      </button>
-      
+           <button className="Plassbutton"onClick={() => setShowModal(true)}> + </button>
+         
    
 
       {/* Modal */}

@@ -26,7 +26,32 @@
   width: 2rem;
   height: 2rem;
   background-color: aquamarine;
+  cursor: pointer;
 }
+
+
+.Plassbuttonn{
+  position: absolute;
+  top: 55px;
+  left: 25rem;
+
+  
+  border-radius: 10rem;
+  width: 2rem;
+  height: 2rem;
+  background-color: rgb(255, 127, 127);
+  cursor: pointer;
+}
+
+.Butlink{
+  cursor: pointer;
+ 
+}
+
+
+
+
+
 
 
 /*moblie*/

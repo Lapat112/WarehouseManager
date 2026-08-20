@@ -16,11 +16,21 @@ const PORT = 8000;
 app.use(express.json());
 app.use(cors());
 
+
+// ===============================
+// TEST API
+// ===============================
+
 app.get("/", (req, res) => {
   res.json({
     message: "API is running Tyscript",
   });
 });
+
+
+// ===============================
+// GET SALestimeproject
+// ===============================
 
 app.get("/API/Testolo", async (req, res) => {
   try {
@@ -36,8 +46,12 @@ app.get("/API/Testolo", async (req, res) => {
   }
 });
 
-app.post("/API/additem", async (req, res) => {
 
+// ===============================
+// ADD SALESTIMEPROJECT
+// ===============================
+
+app.post("/API/additem", async (req, res) => {
   const { Name, Details } = req.body;
 
   try {
@@ -57,6 +71,39 @@ app.post("/API/additem", async (req, res) => {
     });
   }
 });
+
+
+// ===============================
+// GET INSIDESALES BY SALESTIMEPROJECT ID
+// ===============================
+
+app.get("/API/salestimeproject/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+
+    const [rows] = await db.query(
+      `
+      SELECT *
+      FROM insidesales
+      WHERE salestimeproject_id = ?
+      `,
+      [id]
+    );
+
+    res.json(rows);
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message: "เกิดข้อผิดพลาดในการดึงข้อมูล",
+    });
+  }
+});
+
+
+// ===============================
+// START SERVER
+// ===============================
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

@@ -100,6 +100,96 @@ h1{
   transform: scale(0.98);
 }
 
+
+.Login {
+   position: absolute;
+  top: 56rem;
+  left: 8px;
+
+  width: 8rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background-color: #1e1e2d;
+
+  font-size: 13px;
+  color: #ffffff;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 3rem;           /* ต้องเท่ากับ .Dashbord */
+  box-sizing: border-box;
+}
+
+
+.LoginPIGER{
+   margin-left: -75px;
+}
+
+
+.Login:hover {
+  background-color: #373750;
+}
+
+.Login:active {
+  transform: scale(0.98);
+}
+
+
+
+.Register {
+   position: absolute;
+  top: 18rem;
+  left: 8px;
+
+  width: 8rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background-color: #1e1e2d;
+
+  font-size: 13px;
+  color: #ffffff;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 3rem;           /* ต้องเท่ากับ .Dashbord */
+  box-sizing: border-box;
+}
+
+
+.RegisterPIGER{
+   margin-left: -75px;
+}
+
+
+.Register:hover {
+  background-color: #373750;
+}
+
+.Register:active {
+  transform: scale(0.98);
+}
+
+
+
+
+
+
+
+
+
+
+
+
 @media (max-width: 1020px) {
   .MainSidebar {
     height: 100vh;         /* สูงเต็มจอเสมอ ไม่ว่าเนื้อหาในเพจจะยาวแค่ไหน */
