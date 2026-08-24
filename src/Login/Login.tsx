@@ -1,13 +1,15 @@
 import { useState,useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 
 
 
 import "./Login.css"
 
 function Login() {
- const [Email, setEmail] = useState("");
+  const [Email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+
 
   const handleLogin = async () => {
     try {
@@ -16,26 +18,42 @@ function Login() {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include", //เพิ่ม
         body: JSON.stringify({
           Email: Email,
           Password: password,
         }),
       });
 
-      const data = await response.json();
+     
 
       if (!response.ok) {
-        alert(data.message);
         return;
       }
 
-      console.log("Login สำเร็จ:", data);
+      const checkToken = await fetch("http://localhost:7000/api/profile",
+      {
+        method: "GET",
+        credentials: "include",
+      }
+    );
 
-      alert("Login สำเร็จ");
+    if (!checkToken.ok) {
+      return;
+    }
 
-      // ข้อมูล User ที่ Login เข้ามา
-      console.log(data.user);
+    const userData = await checkToken.json();
+    console.log("User:", userData);
 
+      localStorage.setItem(
+        "firstName",
+        userData.user.firstName
+      );
+
+
+      navigate('/Dashbord')
+
+  
     } catch (error) {
       console.error("Login Error:", error);
       alert("ไม่สามารถเชื่อมต่อ Server ได้");

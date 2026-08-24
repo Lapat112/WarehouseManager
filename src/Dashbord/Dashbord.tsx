@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 
 import "./DashbordCss.css";
+import Nav from "../NAVBAR/Nav";
 
 function Dashbord() {
   // กล่องเวลากด
@@ -66,18 +67,19 @@ function Dashbord() {
 
   return (
     <main>
-      <text className=" flex pl-40 "> Sales Department Project</text>
+      
+      <text className=" flex pl-40 font-bold text-[20px] "> Sales Department Project</text>
     
       <div className="datain flex flex-wrap gap-4 mt-10 ml-40">
         {getdata.map((item, index) => (
 
 
-            <Link to={"Insidedata"}>
+          <Link to={"/Insidedata"}>
           <button className="Butlink">
           <div key={index} className="w-[300px] min-h-[150px] bg-white border rounded-xl shadow-md p-5" >
             <h3 className="text-xl font-bold mb-2"> {item.Name} </h3>
 
-            <p className="text-gray-600"> {item.Details} </p>
+            <p className="text-gray-600 relative left-[10px]"> {item.Details} </p>
           </div>
           </button>
           </Link>
@@ -89,7 +91,7 @@ function Dashbord() {
 
 
       {/* ปุ่ม + */}
-           <button className="Plassbutton"onClick={() => setShowModal(true)}> + </button>
+      <button className=  "absolute top-[55px] left-[26rem] rounded-[10px]  w-[40px] h-[40px] bg-[aquamarine] cursor-pointer"onClick={() => setShowModal(true)}> + </button>
          
    
 

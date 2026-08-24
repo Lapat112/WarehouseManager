@@ -1,5 +1,6 @@
 
-.MainHome {
+@import "tailwindcss";
+MainHome {
   position: absolute;
   top: 73px;
   left: 54%;
@@ -16,18 +17,6 @@
   box-sizing: border-box;
 }
 
-.Plassbutton{
-  position: absolute;
-  top: 55px;
-  left: 22rem;
-
-  
-  border-radius: 10rem;
-  width: 2rem;
-  height: 2rem;
-  background-color: aquamarine;
-  cursor: pointer;
-}
 
 
 .Plassbuttonn{

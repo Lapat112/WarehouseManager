@@ -38,7 +38,7 @@ function Insidedata() {
 
               <div className="flex items-start">
                 <span className="text-[58px] font-semibold leading-none tracking-[-2px]">
-                  ฿{getdata[0]?.Value}
+      
                 </span>
               </div>
 

@@ -12,8 +12,8 @@
   padding: 0 2rem;              /* ระยะห่างซ้ายขวา ไม่ให้ชิดขอบจอ */
   box-sizing: border-box;       /* ป้องกัน padding ดันความกว้างเกิน 100% */
 
-  background-color: #ffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* เงาบางๆ แยก navbar จาก content */
+  
+  
 }
 
 .Setting{
@@ -26,7 +26,7 @@
   height: 2rem;
   border-radius: 8px;
   border: 0px;
-  background-color: #ffff;
+  
 
 
 
@@ -37,7 +37,7 @@
 
   
  
-  padding-left: 6px;
+  padding-left: 13px;
   padding-top: 4px;           /* ต้องเท่ากับ .Dashbord */
  
 
@@ -48,7 +48,7 @@
 }
 
 .Setting:hover {
-  background-color: #ebebeb;
+  background-color: #cfcfcf;
 }
 
 .Setting:active {
@@ -69,7 +69,7 @@
   height: 2rem;
   border-radius: 8px;
   border: 0px;
-  background-color: #ffff;
+  
 
 
 
@@ -80,18 +80,18 @@
 
   
  
-  padding-left: 6px;
+  padding-left: 13px;
   padding-top: 4px;           /* ต้องเท่ากับ .Dashbord */
  
 
 }
 
 .Bell{
-   margin-left: -75px;
+   margin-left: -70px;
 }
 
 .Bell:hover {
-  background-color: #ebebeb;
+  background-color: #cfcfcf;
 }
 
 .Bell:active {

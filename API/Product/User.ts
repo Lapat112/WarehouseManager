@@ -1,10 +1,26 @@
 import express from "express";
 import cors from "cors";
-import https from "https";
-import fs from "fs";
+import cookieParser from "cookie-parser";
+import jwt from "jsonwebtoken";
 import mysql, { RowDataPacket } from "mysql2/promise";
 import rateLimit from "express-rate-limit";
+import dotenv from "dotenv";
 
+
+const app = express();
+const PORT = 7000;
+
+dotenv.config();
+app.use(express.json());
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
+
+app.use(cookieParser());
 
 const db = mysql.createPool({
   host: "localhost",
@@ -14,12 +30,7 @@ const db = mysql.createPool({
   database: "dashbordproducts",
 });
 
-const app = express();
-const PORT = 7000;
-
-app.use(express.json());
-app.use(cors());
-
+const JWT_SECRET = process.env.JWT_SECRET!;
 
 
 const loginLimiter = rateLimit({
@@ -32,6 +43,10 @@ const loginLimiter = rateLimit({
     message: "Too many login attempts. Please try again later.",
   },
 });
+
+
+
+
 
 
 
@@ -61,7 +76,7 @@ app.post("/api/login", loginLimiter , async (req, res) => {
     }
 
     const [result] = await db.execute<RowDataPacket[]>(
-      "SELECT * FROM user WHERE Email = ? ",
+      "SELECT * FROM user WHERE Email = ?   ",
       [Email]
     );
 
@@ -72,6 +87,8 @@ app.post("/api/login", loginLimiter , async (req, res) => {
       });
     }
 
+
+
     const user = result[0];
     if (user.Password !== password) {
       return res.status(401).json({
@@ -79,6 +96,29 @@ app.post("/api/login", loginLimiter , async (req, res) => {
         message: "Email หรือ Password ไม่ถูกต้อง",
       });
     }
+    
+    // สร้าง JWT Token
+    const token = jwt.sign(
+      {
+        id: user.id,
+        firstName: user.firstName,
+        role: user.role || "user",
+      },
+      JWT_SECRET,
+      {
+        expiresIn: "1h",
+      }
+    );
+
+
+      res.cookie("token", token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+    });
+
+
 
     return res.status(200).json({
       success: true,
@@ -86,7 +126,7 @@ app.post("/api/login", loginLimiter , async (req, res) => {
       user: {
         id: user.id,
         Email: user.Email,
-        name: user.name,
+        firstName: user.firstName,
       },
     });
 
@@ -99,6 +139,60 @@ app.post("/api/login", loginLimiter , async (req, res) => {
     });
   }
 });
+
+
+//ตรวจ Cookies//
+
+app.get("/api/profile", (req, res) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized",
+    });
+  }
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+
+    return res.status(200).json({
+      success: true,
+      user: decoded,
+    });
+  } catch {
+    return res.status(401).json({
+      success: false,
+      message: "Invalid or expired token",
+    });
+  }
+});
+
+const verifyToken = (req: any, res: any, next: any) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized",
+    });
+  }
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+
+    req.user = decoded;
+
+    next();
+  } catch {
+    return res.status(401).json({
+      success: false,
+      message: "Invalid or expired token",
+    });
+  }
+};
+
+
 
 
 
