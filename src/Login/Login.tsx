@@ -43,12 +43,8 @@ function Login() {
     }
 
     const userData = await checkToken.json();
-    console.log("User:", userData);
-
-      localStorage.setItem(
-        "firstName",
-        userData.user.firstName
-      );
+   
+      localStorage.setItem("firstName",userData.user.firstName);
 
 
       navigate('/Dashbord')

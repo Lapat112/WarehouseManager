@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+.MainHomeProduct{
+  position: absolute;
+  top: 69px;
+  left: 54%;
+  transform: translate(-50%);
+
+  width: 108rem;
+  height: 50rem;
+  border-radius: 20px;
+  background-color: #ffff;
+
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 3rem;
+  box-sizing: border-box;
+}
+
+
+
+
+
+
+
+
+@media (min-width: 480px ) {
+  .MainHomeProduct {
+    width: 90%;
+    height: 55.6rem;
+    margin-left: 1px;
+    margin-top: -10px;
+   
+  }
+  .Anb {
+    transform: translateX(4rem);
+  }
+  .Bnb {
+    transform: translateX(-9.8rem);
+  }
+  .Dnb {
+    transform: translateX(-27.2rem);
+  }
+  .Enb {
+    transform: translateX(-40.5rem);
+  }
+ 
+  .Gnb {
+    transform: translateX(3rem);
+  }
+
+}
+
+
+/* Tablet */
+@media (min-width: 768px) {
+  .MainHomeProduct {
+    width: 91%;
+    height: 55.6rem;
+    margin-left: -10px;
+    margin-top: -10px;
+
+  }
+
+  .Anb {
+    transform: translateX(3.8rem);
+  }
+  .Bnb {
+    transform: translateX(-8rem);
+  }
+ 
+  .Dnb {
+    transform: translateX(-22.5rem);
+  }
+  .Enb {
+    transform: translateX(-32.8rem);
+  }
+  .Fnb {
+    transform: translateX(4rem);
+  }
+  .Gnb {
+    transform: translateX(3rem);
+  }
+
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  .MainHomeProduct {
+    width: 84%;
+    height: 55.6rem;
+    margin-left: 32px;
+    margin-top: -10px;   
+   
+  }
+  .Anb {
+    transform: translateX(3rem);
+  }
+  .Bnb {
+    transform: translateX(-8rem);
+  }
+  
+  .Dnb {
+    transform: translateX(-22rem);
+  }
+  .Enb {
+    transform: translateX(-32rem);
+  }
+  .Fnb {
+    transform: translateX(4em);
+  }
+  .Gnb {
+    transform: translateX(3rem);
+  }
+
+}
+
+@media (min-width: 1270px) {
+  .MainHomeProduct {
+    width: 87%;
+    height: 55.6rem;
+    margin-left: 23px;
+    margin-top: -10px;
+  
+  }
+}
+
+/* Desktop */
+@media (min-width: 1300px) {
+  .MainHomeProduct {
+    width: 87%;
+    height: 55.6rem;
+    margin-left: 19px;
+    margin-top: -10px;
+   
+  }
+}
+
+@media (min-width: 1350px) {
+  .MainHomeProduct {
+    width: 87%;
+    height: 55.6rem;
+    margin-left: 19px;
+    margin-top: -10px;
+   
+  }
+}
+
+@media (min-width: 1390px) {
+  .MainHomeProduct {
+    width: 88%;
+    height: 55.6rem;
+    margin-left: 19px;
+    margin-top: -10px;
+   
+  }
+}
+
+
+
+
+
+@media (min-width: 1400px) {
+  .MainHomeProduct {
+    width: 89%;
+    height: 55rem;
+    margin-left: 15px;
+    margin-top: -10px;
+ 
+  }
+  .Anb {
+    transform: translateX(1rem);
+  }
+  .Bnb {
+    transform: translateX(1rem);
+  }
+  .Cnb {
+    transform: translateX(-0.5rem);
+  }
+  .Dnb {
+    transform: translateX(-0.1rem);
+  }
+  .Enb {
+    transform: translateX(3rem);
+  }
+  .Fnb {
+    transform: translateX(4rem);
+  }
+  .Gnb {
+    transform: translateX(3rem);
+  }
+
+}
+
+
+
+
+
+@media (min-width: 1410px) {
+  .MainHomeProduct {
+    width: 88%;
+    height: 55rem;
+    margin-left: 19px;
+    margin-top: -10px;
+ 
+  }
+}
+
+
+@media (min-width: 1420px) {
+  .MainHomeProduct {
+    width: 91%;
+    height: 55rem;
+    margin-left: 0px;
+    margin-top: -10px;
+ 
+  }
+  .Anb {
+    transform: translateX(-1rem);
+  }
+  .Bnb {
+    transform: translateX(-1rem);
+  }
+  .Cnb {
+    transform: translateX(-3.5rem);
+  }
+  .Dnb {
+    transform: translateX(-2.2rem);
+  }
+  .Enb {
+    transform: translateX(0rem);
+  }
+  .Fnb {
+    transform: translateX(0.5rem);
+  }
+  .Gnb {
+    transform: translateX(3rem);
+  }
+
+}

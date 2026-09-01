@@ -29,13 +29,13 @@ app.get("/", (req, res) => {
 
 
 // ===============================
-// GET SALestimeproject
+//  Product
 // ===============================
 
-app.get("/API/Testolo", async (req, res) => {
+app.get("/Product", async (req, res) => {
   try {
     const [rows] = await db.query(
-      "SELECT * FROM dashbordproducts.salestimeproject;"
+      "SELECT * FROM dashbordproducts.product;"
     );
 
     res.json(rows);
@@ -47,17 +47,98 @@ app.get("/API/Testolo", async (req, res) => {
 });
 
 
+
+
+app.get("/API/totalprice", async (req, res) => {
+  try {
+    const [rows] = await db.query(`
+          SELECT 
+            SUM(Remaining * Price) AS totalPrice,
+            SUM(Remaining) AS totalRemaining
+          FROM dashbordproducts.product;
+      `);
+
+    res.json(rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "เกิดข้อผิดพลาดในการดึงข้อมูล"
+    });
+  }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+app.delete("/Product/:item_id", async (req, res) => {
+  try {
+    const item_id = Number(req.params.item_id);
+
+    const [result] = await db.execute(
+      "DELETE FROM dashbordproducts.product WHERE id = ?",
+      [item_id]
+    );
+
+    res.json({
+      message: "Delete success"
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message: "Delete failed"
+    });
+  }
+});
+
+
+app.put("/Product/:id", async (req, res) => {
+  try {
+
+    const id = Number(req.params.id);
+
+    const { Name, Remaining, Price } = req.body;
+
+    const [result] = await db.execute(
+      `UPDATE dashbordproducts.productSET Name = ?, Remaining = ?, Price = ? WHERE id = ?`,
+      [Name, Remaining, Price, id]
+    );
+
+    res.json({
+      message: "Update success"
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      message: "Update failed"
+    });
+
+  }
+});
+
 // ===============================
 // ADD SALESTIMEPROJECT
 // ===============================
 
-app.post("/API/additem", async (req, res) => {
-  const { Name, Details } = req.body;
+app.post("/AddProduct", async (req, res) => {
+  const { Name, Remaining , Price } = req.body;
 
   try {
     const [result] = await db.execute(
-      "INSERT INTO salestimeproject (Name, Details) VALUES (?, ?)",
-      [Name, Details]
+      "INSERT INTO product (Name, Remaining,Price) VALUES (?, ?, ?)",
+      [Name, Remaining, Price]
     );
 
     res.json({
@@ -73,38 +154,12 @@ app.post("/API/additem", async (req, res) => {
 });
 
 
-// ===============================
-// GET INSIDESALES BY SALESTIMEPROJECT ID
-// ===============================
 
-app.get("/API/salestimeproject/:id", async (req, res) => {
-  try {
-    const id = Number(req.params.id);
-
-    const [rows] = await db.query(
-      `
-      SELECT *
-      FROM insidesales
-      WHERE salestimeproject_id = ?
-      `,
-      [id]
-    );
-
-    res.json(rows);
-  } catch (error) {
-    console.error(error);
-
-    res.status(500).json({
-      message: "เกิดข้อผิดพลาดในการดึงข้อมูล",
-    });
-  }
-});
 
 
 // ===============================
 // START SERVER
-// ===============================
-
+// ==============================
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

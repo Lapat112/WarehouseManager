@@ -7,6 +7,8 @@ import dataAnalysisIcon from "../assets/SIDEBAR/Dashbord.png";
 import product from "../assets/SIDEBAR/Product.png";
 import LoginIcon from "../assets/SIDEBAR/Login.png";
 import RegisterIcon from "../assets/SIDEBAR/register.png";
+import AddProduct from "../assets/SIDEBAR/AddProduct.png";
+import SellProduct from "../assets/SIDEBAR/Sell.png"
 
 function Sidebar() {
   const navigate = useNavigate();
@@ -43,7 +45,7 @@ function Sidebar() {
   const handleLogout = () => {
     localStorage.removeItem("firstName");
 
-    navigate("/");
+    navigate("/Dashbord");
 
     window.location.reload();
   };
@@ -65,14 +67,33 @@ function Sidebar() {
             </button>
           </Link>
 
-
-          <button className="Product">
-            Product
-
+        <Link to={"Product"}>
+          <button className="Product">Product
             <div className="ProductPIGER">
               <img src={product} alt="" width={18} height={18} />
             </div>
           </button>
+        </Link>
+
+         <Link to={"AddProduct"}>
+          <button className="AddProduct">Add Product
+            <div className="AddProductPIGER">
+              <img src={AddProduct} alt="" width={18} height={18} />
+            </div>
+          </button>
+        </Link>
+
+        <Link to = {"SellProduct"}>
+          <button className="SellProduct">Sell Product
+            <div className="SellProductPIGER">
+              <img src={SellProduct} alt="" width={22} height={22} />
+            </div>
+          </button>
+        </Link>
+
+
+
+
 
 
           {!userfirstName ? (
@@ -86,13 +107,7 @@ function Sidebar() {
               </Link>
 
 
-              <Link to={"Register"}>
-                <button className="Register"> Register
-                  <div className="ProductPIGER">
-                    <img src={RegisterIcon} alt="" width={18} height={18} />
-                  </div>
-                </button>
-              </Link>
+              
             </>
           ) : (
 

@@ -1,5 +1,6 @@
-
 @import "tailwindcss";
+
+
 MainHome {
   position: absolute;
   top: 73px;
@@ -105,5 +106,8 @@ MainHome {
     margin-left: 0px;
     margin-top: -10px;
  
+  }
+  .threeting{
+    margin-top: 30rem;
   }
 }

@@ -141,8 +141,56 @@ h1{
 
 
 
-.Register {
-   position: absolute;
+.AddProduct{
+  position: absolute;
+  top: 22rem;
+  left: 8px;
+
+  width: 8rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background-color: #1e1e2d;
+
+  font-size: 13px;
+  color: #ffffff;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 3rem;           /* ต้องเท่ากับ .Dashbord */
+  box-sizing: border-box;
+}
+
+
+.SellProductPIGER{
+   margin-left: -100px;
+}
+
+
+.AddProduct:hover {
+  background-color: #373750;
+}
+
+.AddProduct:active {
+  transform: scale(0.98);
+}
+
+
+
+
+.blockout{
+  background-color: #1e1e2d;
+}
+
+
+
+
+.SellProduct{
+  position: absolute;
   top: 18rem;
   left: 8px;
 
@@ -166,16 +214,16 @@ h1{
 }
 
 
-.RegisterPIGER{
-   margin-left: -75px;
+.AddProductPIGER{
+   margin-left: -100px;
 }
 
 
-.Register:hover {
+.SellProduct:hover {
   background-color: #373750;
 }
 
-.Register:active {
+.SellProduct:active {
   transform: scale(0.98);
 }
 
@@ -185,6 +233,38 @@ h1{
 .blockout{
   background-color: #1e1e2d;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
