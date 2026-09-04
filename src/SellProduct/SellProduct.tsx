@@ -11,12 +11,21 @@ function Product() {
   const [getData, setGetdata] = useState([])
   const [editOpen, setEditOpen] = useState(false)
 
+ 
+  const [quantitysold,setQuantitysold] = useState('')
+  const [profit,setProfit] = useState('')
+  const [day,setDay] = useState('')
+   
+
+
   const [editData, setEditData] = useState({
     id: '',
     Name: '',
     Remaining: '',
     Price: ''
   })
+
+  
 
   useEffect(() => {
     fetch("http://localhost:8000/Product")
@@ -38,34 +47,25 @@ function Product() {
     setEditOpen(true)
   }
 
-  // แก้ไขสินค้า
-  function updateProduct() {
-    fetch(`http://localhost:8000/Product/${editData.id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        Name: editData.Name,
-        Remaining: Number(editData.Remaining),
-        Price: Number(editData.Price)
-      })
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data)
-        alert("Update success")
-        setEditOpen(false)
-        setGetdata(
-          getData.map((item) => item.id === editData.id ? editData : item )
-        )
-      })
-      .catch((err) => {
-        console.log(err)
-      })
+// บันทึกการขาย 
+  function SalesRecord(){
+  fetch("http://localhost:8000/SellProduct/SalesRecord", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    Name : editData.Name,
+    QuantitySold : quantitysold,
+    Profit :profit,
+    Day: day
+})
+})
+.then(res => res.json())
+.then(data => {console.log(data); alert("Add sucessfull")})
 
-  }
-
+}
+ 
   // ค้นหา
   const filterdata = getData.filter((item) =>
     item.Name.toLowerCase().includes(search.toLowerCase())
@@ -120,52 +120,34 @@ function Product() {
 
         {editOpen && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-            <div className="bg-white w-[600px] h-[380px] rounded-[20px] shadow-xl p-8">
-              <h2 className="text-[24px] font-bold mb-6"> แก้ไขข้อมูลสินค้า </h2>
-
-              {/* Name */}
-              <div className="mb-4">
-                <label className="block mb-2">ชื่อสินค้า</label>
-                <input type="text" value={editData.Name} onChange={(e) => setEditData({ ...editData, Name: e.target.value })}className="w-[10rem] h-[40px] border border-[#cccccc] rounded-[10px] px-3 " />
-              </div>
-
-
-              {/* Remaining */}
-              <div className="mb-4">
-                <label className='relative top-[-6.1rem] left-[23rem]'> จำนวนสินค้า</label>
-                <input type="number" value={editData.Remaining} onChange={(e) => setEditData({...editData,Remaining: e.target.value})}className="w-[10rem] h-[40px] border border-[#cccccc] rounded-[10px] px-3 relative top-[-3.5rem] left-[18rem]"/>
-              </div>
-
-              {/* Price */}
-              <div className="mb-6">
-                <label className="relative top-[-9.6rem] left-[11.7rem]"> ราคา(ต่อชิ้น)</label>
-                <input  value={editData.Price} onChange={(e) => setEditData({...editData, Price: e.target.value })}className="w-[10rem] h-[40px] border border-[#cccccc] rounded-[10px] px-3 relative top-[-7rem] left-[6.5rem]"/>
-              </div>
-
-              <div >
-                <label className="relative top-[-7rem] left-[0.2rem]"> จำนวนสินค้าที่ขาย</label>
-                <input  value={editData.Price} onChange={(e) => setEditData({...editData, Price: e.target.value })}className="w-[15rem] h-[40px] border border-[#cccccc] rounded-[10px] px-3 relative top-[-4.5rem] left-[-7.3rem]"/>
-              </div>
-
-            
-              <div >
-                <label className="relative top-[-9.5rem] left-[17rem]"> ขายได้</label>
-                <input  value={editData.Price} onChange={(e) => setEditData({...editData, Price: e.target.value })}className="w-[15rem] h-[40px] border border-[#cccccc] rounded-[10px] px-3 relative top-[-7rem] left-[14.2rem]"/>
-              </div>
-
-
-
-
-
-
-
-
+            <div className="bg-white w-[625px] h-[420px] rounded-[20px] shadow-xl p-8">
+              <h2 className="text-[24px] font-bold mb-6"> บันทึกการขายสินค้า </h2>
               
-              {/* Buttons */}
-              <div className="flex justify-end gap-3 relative top-[-3.5rem]">
-                <button onClick={() => setEditOpen(false)} className="w-[100px] h-[40px] border border-[#cccccc] rounded-[10px]" > ยกเลิก </button>
-                <button onClick={updateProduct} className="w-[100px] h-[40px] bg-black text-white rounded-[10px]">บันทึก</button>
+                <label className="block mb-2">ชื่อสินค้า</label>
+                <label className="relative top-[-2.1rem] left-[13rem]"> ราคา(ต่อชิ้น)</label>
+                <label className='relative top-[-2.2rem] left-[21rem]'> จำนวนสินค้า</label>
+             <div className="w-full h-[2rem]  relative top-[-1rem]">
+
+                <input readOnly type="text" value={editData.Name} onChange={(e) => setEditData({ ...editData, Name: e.target.value })}className="w-[10rem] h-[40px] rounded-[10px] px-1  " />
+                <div className="w-[10rem] h-[40px]  rounded-[10px]  relative top-[-2rem] left-[28rem]">{editData.Remaining}</div>             
+                <div  className="w-[10rem] h-[40px] rounded-[10px]  relative top-[-4.5rem] left-[14.8rem]">{editData.Price}</div>
               </div>
+        
+                <label className="relative top-[1rem] left-[0.5rem]"> จำนวนสินค้าที่ขาย</label>
+                <input className="w-[10rem] h-[40px] border border-[#cccccc] rounded-[10px] px-3 relative top-[4rem] left-[-7.3rem]" value={quantitysold} onChange={ (e) => setQuantitysold(e.target.value)}/>
+        
+                <div className="relative top-[-1rem] left-[14rem] ">กำไร</div>
+                <input  className="w-[10rem] h-[40px] border border-[#cccccc] rounded-[10px] px-3 relative top-[0rem] left-[13rem]" value={profit} onChange={ (e) => setProfit(e.target.value)}/>
+             
+                <div className="relative top-[-5rem] left-[26rem] ">วัน/เดือน/ปี</div>
+                <input  className="w-[10rem] h-[40px] border border-[#cccccc] rounded-[10px] px-3 relative top-[-4rem] left-[25rem]" value={day} onChange={ (e) => setDay(e.target.value)}/>
+
+              {/* Buttons */}
+              <div className="flex justify-end gap-3 relative top-[5zrem]">
+                <button onClick={() => setEditOpen(false)} className="w-[100px] h-[40px] border border-[#cccccc] rounded-[10px]" > ยกเลิก </button>
+                <button  className="w-[100px] h-[40px] bg-black text-white rounded-[10px]" onClick={SalesRecord}>บันทึก</button>
+              </div>
+            
             </div>
 
 

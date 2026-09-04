@@ -28,28 +28,12 @@ app.get("/", (req, res) => {
 });
 
 
+
 // ===============================
-//  Product
+//  Dashbord
 // ===============================
 
-app.get("/Product", async (req, res) => {
-  try {
-    const [rows] = await db.query(
-      "SELECT * FROM dashbordproducts.product;"
-    );
-
-    res.json(rows);
-  } catch (error) {
-    res.status(500).json({
-      message: "พัง",
-    });
-  }
-});
-
-
-
-
-app.get("/API/totalprice", async (req, res) => {
+app.get("/Dashbord/totalprice", async (req, res) => {
   try {
     const [rows] = await db.query(`
           SELECT 
@@ -68,10 +52,38 @@ app.get("/API/totalprice", async (req, res) => {
 });
 
 
+app.get("/Dashbord/Profit", async (req, res) => {
+  try {
+    const [rows] = await db.query(
+       "SELECT * FROM dashbordproducts.selltrace;"
+    );
 
+    res.json(rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "เกิดข้อผิดพลาด"
+    });
+  }
+});
 
+// ===============================
+//  Product
+// ===============================
 
+app.get("/Product", async (req, res) => {
+  try {
+    const [rows] = await db.query(
+      "SELECT * FROM dashbordproducts.product;"
+    );
 
+    res.json(rows);
+  } catch (error) {
+    res.status(500).json({
+      message: "พัง",
+    });
+  }
+});
 
 
 
@@ -129,7 +141,7 @@ app.put("/Product/:id", async (req, res) => {
 });
 
 // ===============================
-// ADD SALESTIMEPROJECT
+// ADD AddProduct
 // ===============================
 
 app.post("/AddProduct", async (req, res) => {
@@ -154,8 +166,34 @@ app.post("/AddProduct", async (req, res) => {
 });
 
 
+// ===============================
+//  SellProduct
+// ===============================
+app.post("/SellProduct/SalesRecord", async (req, res) => {
 
+  const {Name, QuantitySold,Profit,Day} = req.body;
 
+  try {
+
+    const [SellProduct] = await db.execute(
+      "INSERT INTO selltrace (Name, QuantitySold, Profit, Day) VALUES (?, ?, ?, ?)",
+      [Name, QuantitySold, Profit, Day]
+    );
+
+    res.json({
+      message: "เพิ่มข้อมูลสำเร็จ",
+      SellProduct,
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: "เพิ่มข้อมูลไม่สำเร็จ",
+      error,
+    });
+
+  }
+});
 
 // ===============================
 // START SERVER

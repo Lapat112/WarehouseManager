@@ -9,16 +9,24 @@ import Nav from "../NAVBAR/Nav";
 function Dashbord() {
  
  const [getData,setGetdata] = useState({})
+ const [profit,setProfit] = useState([])
 
    useEffect(() => {
-    fetch("http://localhost:8000/API/totalprice")
+    fetch("http://localhost:8000/Dashbord/totalprice")
       .then((res) => res.json())
       .then((data) => {
         setGetdata(data)
       })
   }, [])
 
-
+  {/*Profit */}
+   useEffect(() => {
+    fetch("http://localhost:8000/Dashbord/Profit")
+      .then((res) => res.json())
+      .then((data) => {
+        setProfit(data)
+      })
+  }, [])
 
 
   return (
@@ -65,7 +73,7 @@ function Dashbord() {
         <div>
           
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900">948</span>
+            <span className="text-2xl font-bold text-slate-900"></span>
             <span className="text-sm text-slate-400">รายการ</span>
           </div>
           
@@ -79,6 +87,8 @@ function Dashbord() {
     <div className="grap w-[91%] min-h-[34rem] bg-white rounded-2xl shadow-sm  top-[24rem] left-40 absolute">
       <div className="w-full h-[70px] bg-amber-300   ">
          <p className="text-sm text-[20px] left-8 top-5 absolute">การเคลื่อนไหวของสต็อกสัปดาห์นี้ (Recent Stock Movement)</p>
+          
+
       </div>
     </div>
       
