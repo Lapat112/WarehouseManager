@@ -10,7 +10,7 @@ function AddProduct() {
 
 
 function AddProductAll(){
-  fetch("http://localhost:8000/AddProduct", {
+  fetch("http://localhost:8001/Gateway/AddProduct", {
   method: "POST",
   headers: {
     "Content-Type": "application/json"

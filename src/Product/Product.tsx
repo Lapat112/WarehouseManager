@@ -19,7 +19,7 @@ function Product() {
   })
 
   useEffect(() => {
-    fetch("http://localhost:8000/Product")
+    fetch("http://localhost:80/Gateway/Product")
       .then((res) => res.json())
       .then((data) => {
         setGetdata(data)
@@ -29,7 +29,7 @@ function Product() {
 
   // ลบสินค้า
   function deletefood(id) {
-    fetch(`http://localhost:8000/Product/${id}`, {
+    fetch(`http://localhost:80/Creerhub/Product/${id}`, {
       method: "DELETE"
     })
       .then((res) => res.json())
@@ -58,7 +58,7 @@ function Product() {
 
   // แก้ไขสินค้า
   function updateProduct() {
-    fetch(`http://localhost:8000/Product/${editData.id}`, {
+    fetch(`http://localhost:80/Gateway/UpdateProduct/${editData.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json"

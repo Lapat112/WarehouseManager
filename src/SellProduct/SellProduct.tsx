@@ -28,7 +28,7 @@ function Product() {
   
 
   useEffect(() => {
-    fetch("http://localhost:8000/Product")
+    fetch("http://localhost:80/Gateway/Product")
       .then((res) => res.json())
       .then((data) => {
         setGetdata(data)

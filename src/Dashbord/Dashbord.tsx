@@ -12,7 +12,7 @@ function Dashbord() {
  const [profit,setProfit] = useState([])
 
    useEffect(() => {
-    fetch("http://localhost:8000/Dashbord/totalprice")
+    fetch("http://localhost:80/Gateway/Dashbord/totalprice")
       .then((res) => res.json())
       .then((data) => {
         setGetdata(data)
@@ -21,7 +21,7 @@ function Dashbord() {
 
   {/*Profit */}
    useEffect(() => {
-    fetch("http://localhost:8000/Dashbord/Profit")
+    fetch("http://localhost:80/Gateway/Dashbord/Profit")
       .then((res) => res.json())
       .then((data) => {
         setProfit(data)
