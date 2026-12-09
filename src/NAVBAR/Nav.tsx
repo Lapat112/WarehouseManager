@@ -14,11 +14,7 @@ function Nav() {
               <div className='SettingPIGER' ><img src={SetiingNAV} alt="" width={22} height={22} /></div>
             </button>
 
-             <button className='Bell' >
-
-              <div className='BellPIGER' ><img src={BellNAV} alt="" width={22} height={22} /></div>
-
-            </button>
+             
 
            
           

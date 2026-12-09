@@ -98,13 +98,7 @@ function Sidebar() {
 
           {!userfirstName ? (
             <>
-              <Link to={"Login"}>
-                <button className="Login"> Login
-                 <div className="ProductPIGER">
-                    <img src={LoginIcon} alt="" width={18} height={18} />
-                  </div>
-                </button>
-              </Link>
+            
 
 
               
