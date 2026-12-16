@@ -1,120 +1,143 @@
 # WarehouseManager
-### Warehouse Management System
+## Dashbord
+<img width="1855" height="845" alt="image" src="https://github.com/user-attachments/assets/d662d648-3d10-4bfd-84a4-e53ce6f0a285" />
 
-WarehouseManager is a warehouse management application developed to manage warehouse operations and structured business data through a web-based interface.
+## Product
+<img width="1881" height="851" alt="image" src="https://github.com/user-attachments/assets/31150ea1-1046-47ed-a88f-175552385340" />
 
-The project focuses on full-stack application development, backend API integration, database management, and system architecture. It is also designed to work as a client application within a centralized backend infrastructure using an API Gateway.
+## Sell Product
+<img width="1881" height="848" alt="image" src="https://github.com/user-attachments/assets/18b54d93-76f4-4932-a1e8-69a4b54cde3d" />
 
-## Overview
+## Add Product
+<img width="1900" height="722" alt="image" src="https://github.com/user-attachments/assets/363ebd8b-f40e-4cae-bf08-b10399b9aa5d" />
 
-WarehouseManager is part of a larger system architecture designed to support multiple client applications through shared backend services.
 
-Instead of having each application communicate directly with individual backend services, the system uses a centralized API Gateway to manage communication between clients and backend services.
+# Warehouse Management System
 
-This approach helps organize backend responsibilities, centralize API communication, and make the overall architecture easier to maintain and extend.
+WarehouseManager เป็นระบบบริหารจัดการคลังสินค้าที่พัฒนาด้วย React และ TypeScript เพื่อจัดการข้อมูลสินค้าและการดำเนินงานภายในคลังสินค้า ผ่าน Web Application โดยเชื่อมต่อกับ Backend ผ่าน API Gateway
+
+โปรเจกต์นี้มุ่งเน้นการพัฒนา Full-Stack การจัดการข้อมูลสินค้า การบันทึกประวัติการขาย การคำนวณกำไร การเชื่อมต่อฐานข้อมูล และการออกแบบระบบ Backend ที่รองรับการทำงานร่วมกับ API Gateway และ Microservices
+
+## Main Features
+
+- **Product Management:** เพิ่ม แก้ไข ลบ และแสดงข้อมูลสินค้า
+- **Inventory Management:** ตรวจสอบจำนวนสินค้าคงเหลือและติดตามสินค้าใกล้หมด
+- **Sales Management:** บันทึกข้อมูลการขายและจำนวนสินค้าที่ขาย
+- **Profit Calculation:** คำนวณกำไรจากการขายสินค้า
+- **Sales History:** จัดเก็บและแสดงประวัติการขาย
+- **Dashboard:** แสดงข้อมูลสรุปทางธุรกิจ เช่น มูลค่าสินค้าและกำไร
 
 ## System Architecture
 
-The application is designed to integrate with a centralized infrastructure:
+ระบบประกอบด้วยส่วนต่าง ๆ ดังนี้
 
-- **Frontend Applications:** CareerHub and WarehouseManager.
-- **Load Balancer:** Nginx handles incoming traffic.
-- **API Gateway:** Centralized entry point for backend communication.
-- **Backend Services:** History, ShowData, Upload, and User services.
-- **Databases:** PostgreSQL and MySQL, separated according to service responsibilities.
+- **Frontend:** พัฒนาด้วย React และ TypeScript สำหรับแสดงผลและจัดการข้อมูลผ่าน Web Application
+- **Load Balancer:** Nginx ทำหน้าที่กระจาย Request ไปยัง API Gateway
+- **API Gateway:** พัฒนาด้วย Node.js, Express.js และ TypeScript มีทั้งหมด 3 Instances
+- **Backend Services:** พัฒนาด้วย FastAPI เพื่อจัดการ Business Logic และประมวลผลข้อมูล
+- **Database:** MySQL ใช้จัดเก็บข้อมูลสินค้าและข้อมูลการขาย
 
-### Architecture Flow
+<img width="1335" height="714" alt="image" src="https://github.com/user-attachments/assets/a7b51207-ec6e-4ee9-9ad0-b57ec097afc2" />
 
-```text
-        Client Applications
-        ┌───────────────┐
-        │  CareerHub    │
-        ├───────────────┤
-        │ Warehouse     │
-        │ Manager       │
-        └───────┬───────┘
-                │
-                ▼
-        ┌───────────────┐
-        │     Nginx     │
-        │ Load Balancer │
-        └───────┬───────┘
-                │
-                ▼
-        ┌───────────────┐
-        │  API Gateway  │
-        └───────┬───────┘
-                │
-       ┌────────┼────────┬────────┐
-       ▼        ▼        ▼        ▼
-    History  ShowData  Upload    User
-       │        │        │        │
-       └────────┴────────┘        │
-                │                 │
-           PostgreSQL           MySQL
-```
 
 ## Key Technical Concepts
 
-### 1. Client–Server Architecture
-- React-based frontend application.
-- Communicates with backend services through APIs.
-- Separates frontend responsibilities from backend business logic.
+### 1. Client–Server 
 
-### 2. Centralized API Gateway
-- Uses a centralized API entry point.
-- Routes requests to the appropriate backend services.
-- Supports integration between multiple client applications.
-- Reduces direct dependencies between frontend applications and individual backend services.
+- พัฒนา Frontend Application ด้วย React และ TypeScript
+- ติดต่อกับ Backend ผ่าน REST API
+- แยกการทำงานระหว่าง Frontend และ Backend Business Logic
 
-### 3. Microservices Architecture
-The backend infrastructure separates responsibilities into independent services:
+### 2. API Gateway and Load Balancing
 
-| Service | Responsibility |
-|---|---|
-| History | Activity history management |
-| ShowData | Data retrieval |
-| Upload | Data upload and processing |
-| User | User-related operations |
+- ใช้ Nginx เป็น Load Balancer สำหรับกระจาย Request
+- ใช้ API Gateway จำนวน 3 Instances บน Port 8001, 8002 และ 8003
+- พัฒนา API Gateway ด้วย Node.js, Express.js และ TypeScript
+- จัดการ Routing เพื่อส่ง Request ไปยัง Backend Services
+- ใช้ Security Middleware เพื่อจัดการ CORS และ HTTP Security Headers
+- ใช้ Request Validation เพื่อตรวจสอบข้อมูลก่อนส่งไปยัง Backend
+- ใช้ Rate Limiting เพื่อจำกัดจำนวน Request
 
-### 4. Database Architecture
-Uses separate database systems according to service responsibilities:
+### 3. Backend 
 
-- PostgreSQL: History, ShowData, and Upload services.
-- MySQL: User service.
+Backend พัฒนาด้วย Python และ FastAPI เพื่อจัดการ Business Logic และเชื่อมต่อกับฐานข้อมูล โดยรองรับการทำงานของระบบ เช่น
+
+- การเพิ่ม แก้ไข และลบข้อมูลสินค้า
+- การดึงข้อมูลสินค้าเพื่อแสดงผล
+- การจัดการจำนวนสินค้าคงเหลือ
+- การบันทึกข้อมูลการขาย
+- การคำนวณกำไรจากการขาย
+- การดึงข้อมูลประวัติการขายสำหรับ Dashboard
+
+### 4. Database 
+
+ใช้ MySQL เป็นฐานข้อมูลหลักสำหรับจัดเก็บข้อมูลของ WarehouseManager ได้แก่
+
+- ข้อมูลสินค้า
+- จำนวนสินค้าคงเหลือ
+- ราคาและข้อมูลที่เกี่ยวข้องกับสินค้า
+- ประวัติการขาย
+- จำนวนสินค้าที่ขายและกำไรจากการขาย
 
 ## Technology Stack
 
 | Category | Technology |
 |---|---|
-| Frontend | React.js |
-| Programming Language | TypeScript |
-| Backend | Node.js |
-| Backend Framework | Express.js |
+| Frontend | React.js, TypeScript |
+| Backend | Python, FastAPI |
+| API Gateway | Node.js, Express.js, TypeScript |
 | Database | MySQL |
 | API Communication | REST API |
-| Infrastructure | Nginx |
-| Architecture | API Gateway, Microservices |
+| Load Balancer | Nginx |
 
-## What I Learned
+## Installation
 
-Through this project, I gained practical experience in:
+### 1. Frontend (React)
 
-- Developing full-stack applications using React and TypeScript.
-- Building backend APIs using Node.js and Express.js.
-- Working with relational databases and database integration.
-- Understanding client-server communication.
-- Designing centralized API Gateway architecture.
-- Separating backend responsibilities into independent services.
-- Integrating multiple applications into a shared backend infrastructure.
+ติดตั้ง Dependencies สำหรับ React
 
-## Related Project
+```bash
+npm install react react-dom
+```
 
-**CareerHub** — A Job Recruitment and Talent Search Platform.
+### 2. API Gateway
 
-WarehouseManager and CareerHub are designed as separate client applications that can communicate with a shared backend infrastructure.
+ติดตั้ง Dependencies สำหรับ API Gateway
 
----
+```bash
+npm install next react react-dom
+```
 
-**Developer:** Lapat112  
-**Repository:** [WarehouseManager](https://github.com/Lapat112/WarehouseManager)
+### 3. Backend (FastAPI)
+
+ติดตั้ง Python Dependencies
+
+```bash
+pip install fastapi uvicorn mysql-connector-python python-dotenv
+```
+
+## Running the Application
+
+### 1. Run Frontend (React)
+
+```bash
+npm start
+```
+
+### 2. Run API Gateway
+
+```bash
+npm run APIgateway
+```
+
+### 3. Run Backend (FastAPI)
+
+```bash
+uvicorn main:app --reload --port 9500
+```
+
+### 4. Run Nginx
+
+```bash
+start nginx
+```
