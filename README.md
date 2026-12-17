@@ -135,14 +135,30 @@ npm run APIgateway
 ```bash
 start nginx
 ```
-# API-Gateway
+# Link Git
+
+### CareerHub
+[CareerHub](https://github.com/Lapat112/CareerHub)
+
+### Load-balancer
+[Load-balancer](https://github.com/Lapat112/Load-balancer)
+
+### API-Gateway
 [API-Gateway](https://github.com/Lapat112/API-Gateway)
 
-# ShowData
+### ShowData
 [ShowData](https://github.com/Lapat112/ShowData)
 
-# Upload
+### Upload
 [Upload](https://github.com/Lapat112/Upload)
 
-# History
+### History
 [History](https://github.com/Lapat112/History)
+
+## ER Diagram CareerHub
+<img width="823" height="669" alt="image" src="https://github.com/user-attachments/assets/6156d493-d9e2-4cd0-9ebb-2572e7907c17" />
+
+
+# Next Version
+
+<img width="1269" height="547" alt="image" src="https://github.com/user-attachments/assets/ba5dae30-9903-4736-acdf-b8b7e8bffad0" />
