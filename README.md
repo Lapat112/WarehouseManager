@@ -135,3 +135,14 @@ npm run APIgateway
 ```bash
 start nginx
 ```
+# API-Gateway
+[API-Gateway](https://github.com/Lapat112/API-Gateway)
+
+# ShowData
+[ShowData](https://github.com/Lapat112/ShowData)
+
+# Upload
+[Upload](https://github.com/Lapat112/Upload)
+
+# History
+[History](https://github.com/Lapat112/History)
