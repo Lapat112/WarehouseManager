@@ -14,28 +14,28 @@
 
 # Warehouse Management System
 
-WarehouseManager เป็นระบบบริหารจัดการคลังสินค้าที่พัฒนาด้วย React และ TypeScript เพื่อจัดการข้อมูลสินค้าและการดำเนินงานภายในคลังสินค้า ผ่าน Web Application โดยเชื่อมต่อกับ Backend ผ่าน API Gateway
+WarehouseManager is a warehouse management system developed with React and TypeScript to manage product data and warehouse operations through a Web Application, connecting to the Backend via an API Gateway.
 
-โปรเจกต์นี้มุ่งเน้นการพัฒนา Full-Stack การจัดการข้อมูลสินค้า การบันทึกประวัติการขาย การคำนวณกำไร การเชื่อมต่อฐานข้อมูล และการออกแบบระบบ Backend ที่รองรับการทำงานร่วมกับ API Gateway และ Microservices
+This project focuses on Full-Stack development, product data management, recording sales history, profit calculation, database integration, and designing a Backend system that supports working with an API Gateway and Microservices.
 
 ## Main Features
 
-- **Product Management:** เพิ่ม แก้ไข ลบ และแสดงข้อมูลสินค้า
-- **Inventory Management:** ตรวจสอบจำนวนสินค้าคงเหลือและติดตามสินค้าใกล้หมด
-- **Sales Management:** บันทึกข้อมูลการขายและจำนวนสินค้าที่ขาย
-- **Profit Calculation:** คำนวณกำไรจากการขายสินค้า
-- **Sales History:** จัดเก็บและแสดงประวัติการขาย
-- **Dashboard:** แสดงข้อมูลสรุปทางธุรกิจ เช่น มูลค่าสินค้าและกำไร
+- **Product Management:** Add, edit, delete, and display product information
+- **Inventory Management:** Check remaining stock quantities and track low-stock items
+- **Sales Management:** Record sales data and quantities sold
+- **Profit Calculation:** Calculate profit from product sales
+- **Sales History:** Store and display sales history
+- **Dashboard:** Display business summary information such as inventory value and profit
 
 ## System Architecture
 
-ระบบประกอบด้วยส่วนต่าง ๆ ดังนี้
+The system consists of the following components:
 
-- **Frontend:** พัฒนาด้วย React และ TypeScript สำหรับแสดงผลและจัดการข้อมูลผ่าน Web Application
-- **Load Balancer:** Nginx ทำหน้าที่กระจาย Request ไปยัง API Gateway
-- **API Gateway:** พัฒนาด้วย Node.js, Express.js และ TypeScript มีทั้งหมด 3 Instances
-- **Backend Services:** พัฒนาด้วย FastAPI เพื่อจัดการ Business Logic และประมวลผลข้อมูล
-- **Database:** MySQL ใช้จัดเก็บข้อมูลสินค้าและข้อมูลการขาย
+- **Frontend:** Developed with React and TypeScript for displaying and managing data through a Web Application
+- **Load Balancer:** Nginx distributes requests to the API Gateway
+- **API Gateway:** Developed with Node.js, Express.js, and TypeScript, with a total of 3 instances
+- **Backend Services:** Developed with FastAPI to handle business logic and process data
+- **Database:** MySQL used to store product data and sales data
 
 <img width="1335" height="714" alt="image" src="https://github.com/user-attachments/assets/a7b51207-ec6e-4ee9-9ad0-b57ec097afc2" />
 
@@ -44,40 +44,40 @@ WarehouseManager เป็นระบบบริหารจัดการค
 
 ### 1. Client–Server 
 
-- พัฒนา Frontend Application ด้วย React และ TypeScript
-- ติดต่อกับ Backend ผ่าน REST API
-- แยกการทำงานระหว่าง Frontend และ Backend Business Logic
+- Develop the Frontend Application with React and TypeScript
+- Communicate with the Backend via REST API
+- Separate responsibilities between Frontend and Backend business logic
 
 ### 2. API Gateway and Load Balancing
 
-- ใช้ Nginx เป็น Load Balancer สำหรับกระจาย Request
-- ใช้ API Gateway จำนวน 3 Instances บน Port 8001, 8002 และ 8003
-- พัฒนา API Gateway ด้วย Node.js, Express.js และ TypeScript
-- จัดการ Routing เพื่อส่ง Request ไปยัง Backend Services
-- ใช้ Security Middleware เพื่อจัดการ CORS และ HTTP Security Headers
-- ใช้ Request Validation เพื่อตรวจสอบข้อมูลก่อนส่งไปยัง Backend
-- ใช้ Rate Limiting เพื่อจำกัดจำนวน Request
+- Use Nginx as a Load Balancer to distribute requests
+- Use 3 API Gateway instances on Ports 8001, 8002, and 8003
+- Develop the API Gateway with Node.js, Express.js, and TypeScript
+- Manage routing to forward requests to Backend Services
+- Use security middleware to handle CORS and HTTP security headers
+- Use request validation to verify data before forwarding to the Backend
+- Use rate limiting to restrict the number of requests
 
 ### 3. Backend 
 
-Backend พัฒนาด้วย Python และ FastAPI เพื่อจัดการ Business Logic และเชื่อมต่อกับฐานข้อมูล โดยรองรับการทำงานของระบบ เช่น
+The Backend is developed with Python and FastAPI to handle business logic and connect to the database, supporting system operations such as:
 
-- การเพิ่ม แก้ไข และลบข้อมูลสินค้า
-- การดึงข้อมูลสินค้าเพื่อแสดงผล
-- การจัดการจำนวนสินค้าคงเหลือ
-- การบันทึกข้อมูลการขาย
-- การคำนวณกำไรจากการขาย
-- การดึงข้อมูลประวัติการขายสำหรับ Dashboard
+- Adding, editing, and deleting product data
+- Retrieving product data for display
+- Managing remaining stock quantities
+- Recording sales data
+- Calculating profit from sales
+- Retrieving sales history data for the Dashboard
 
 ### 4. Database 
 
-ใช้ MySQL เป็นฐานข้อมูลหลักสำหรับจัดเก็บข้อมูลของ WarehouseManager ได้แก่
+MySQL is used as the primary database to store WarehouseManager data, including:
 
-- ข้อมูลสินค้า
-- จำนวนสินค้าคงเหลือ
-- ราคาและข้อมูลที่เกี่ยวข้องกับสินค้า
-- ประวัติการขาย
-- จำนวนสินค้าที่ขายและกำไรจากการขาย
+- Product data
+- Remaining stock quantities
+- Pricing and product-related information
+- Sales history
+- Quantities sold and profit from sales
 
 ## Technology Stack
 
@@ -94,7 +94,7 @@ Backend พัฒนาด้วย Python และ FastAPI เพื่อจ�
 
 ### 1. Frontend (React)
 
-ติดตั้ง Dependencies สำหรับ React
+Install dependencies for React
 
 ```bash
 npm install react react-dom
@@ -102,7 +102,7 @@ npm install react react-dom
 
 ### 2. API Gateway
 
-ติดตั้ง Dependencies สำหรับ API Gateway
+Install dependencies for API Gateway
 
 ```bash
 npm install next react react-dom
@@ -121,7 +121,7 @@ pip install fastapi uvicorn mysql-connector-python python-dotenv
 ### 1. Run Frontend (React)
 
 ```bash
-npm start
+npm run dev
 ```
 
 ### 2. Run API Gateway
@@ -130,13 +130,7 @@ npm start
 npm run APIgateway
 ```
 
-### 3. Run Backend (FastAPI)
-
-```bash
-uvicorn main:app --reload --port 9500
-```
-
-### 4. Run Nginx
+### 3. Run Nginx
 
 ```bash
 start nginx
