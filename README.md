@@ -155,9 +155,6 @@ start nginx
 ### History
 [History](https://github.com/Lapat112/History)
 
-## ER Diagram CareerHub
-<img width="823" height="669" alt="image" src="https://github.com/user-attachments/assets/6156d493-d9e2-4cd0-9ebb-2572e7907c17" />
-
 
 # Next Version
 
